@@ -1,0 +1,11 @@
+{
+  "name": "tinhoc6",
+  "version": "1.0.0",
+  "description": "Mock exam website for Vietnamese Grade 6 Informatics",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
