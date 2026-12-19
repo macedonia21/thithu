@@ -56,9 +56,10 @@ Static mock-exam site served from `public/`, deployed to GitHub Pages
   the content" in `README.md` before trusting a question or an answer key. The owner has
   reviewed them and chosen to leave them as they are.
 - The Lịch sử và Địa lí bank came from a **scan with handwritten answers**. That scan is
-  **not in the repository**: it shows a pupil's handwriting and name, and this repo is public,
-  so `.gitignore` blocks `decuong/**/*.pdf`. Keeping a scan out of `public/` only stops GitHub
-  Pages serving it — the repo itself is still world-readable. Never commit one.
+  **not in the repository**, and no đề cương ever is: a scan shows a pupil's handwriting and name,
+  and the material itself may be someone else's copyright. `.gitignore` blocks all of `decuong/`.
+  Keeping a source out of `public/` only stops GitHub Pages serving it — the repo itself is
+  world-readable, so never commit one at all. Read them from the owner's local copy.
   Its Địa lí half had no answer key at all, so those answers were written from the curriculum,
   and five Lịch sử answers contradict the handwriting. All of this is listed under "Known gaps"
   in `README.md`; do not quietly change an answer without saying so there.

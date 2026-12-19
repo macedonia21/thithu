@@ -87,9 +87,10 @@ All of these are known and deliberately left as they are in the source document.
 
 Built from a 7-page scan of the school's **Đề cương ôn tập HKI, năm học 2026-2027** into
 `public/lop6/lichsudialy/hk1/Ngan_hang_cau_hoi_Lich_su_Dia_li_6.xlsx`. The spreadsheet sits next
-to the page like the Tin học one. **The scan is not in this repository** — it shows a pupil's
-handwriting and name and this repo is public, so `.gitignore` keeps `decuong/**/*.pdf` out.
-Keep your copy under `decuong/` locally; nothing on the site needs it.
+to the page like the Tin học one. **No đề cương is in this repository** — a scan shows a pupil's
+handwriting and name, and the material itself may be someone else's copyright, while this repo is
+public. `.gitignore` keeps the whole `decuong/` folder out. Keep your copies there locally;
+nothing on the site needs them.
 
 Lesson numbers run continuously across the two halves — Lịch sử keeps the textbook's Bài 4–7 and
 Địa lí is numbered 11–17 — so the **Chọn bài** checkboxes never collide. Every row has a
@@ -157,7 +158,7 @@ public/lop6/tinhoc/hk1/index.html    the whole exam: layout, styles, question ba
 public/lop6/tinhoc/hk1/images/       9 figures referenced by questions
 public/lop6/tinhoc/hk1/*.xlsx        the source bank this exam was built from
 public/lop6/lichsudialy/hk1/         the Lịch sử và Địa lí exam and its source bank
-decuong/                             scans the banks were built from — outside public/, never deployed
+decuong/                             sources the banks were built from — local only, never committed
 server.js                            static file server for npm start
 .github/workflows/pages.yml          deploys public/ to GitHub Pages on every push to main
 ```
