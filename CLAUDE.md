@@ -40,9 +40,10 @@ Static mock-exam site served from `public/`, deployed to GitHub Pages
   must always move together.
 
 ## The question banks
-- `Ngan_hang_cau_hoi_Tin_hoc_6.xlsx` is the source for lớp 6 Tin học, but the site reads only the
-  `BANK` object embedded in `public/lop6/tinhoc/hk1/index.html`. Changing the spreadsheet alone
-  changes nothing.
+- Each exam's source spreadsheet lives in its own folder, next to the page it feeds —
+  `public/lop6/tinhoc/hk1/Ngan_hang_cau_hoi_Tin_hoc_6.xlsx`. The site reads only the `BANK`
+  object embedded in that folder's `index.html`, so changing the spreadsheet alone changes
+  nothing. It ships with the site, which is fine: the keys are in the page source anyway.
 - That bank was converted from a Word document and still carries defects — see "Known gaps in
   the content" in `README.md` before trusting a question or an answer key. The owner has
   reviewed them and chosen to leave them as they are.

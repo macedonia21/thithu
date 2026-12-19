@@ -46,9 +46,12 @@ Work in progress is saved to the browser, so closing the tab does not lose the p
 | Ý đúng/sai (sub-statements) | 120 — 4 per true/false question |
 | Câu có hình (with a figure) | 10, using 9 images |
 
-The bank lives in `Ngan_hang_cau_hoi_Tin_hoc_6.xlsx` and is embedded in the page as a `BANK`
-object, so the site needs no server or network. **Editing the spreadsheet does not change the
-site** — the `BANK` object in `public/lop6/tinhoc/hk1/index.html` has to be regenerated from it.
+The source spreadsheet sits next to the exam it feeds, at
+`public/lop6/tinhoc/hk1/Ngan_hang_cau_hoi_Tin_hoc_6.xlsx`, and is embedded in the page as a
+`BANK` object, so the site needs no server or network. **Editing the spreadsheet does not change
+the site** — the `BANK` object in `public/lop6/tinhoc/hk1/index.html` has to be regenerated from
+it. Being under `public/`, the spreadsheet is deployed with the site and can be downloaded; the
+answer keys are already readable in the page source either way.
 
 ### Scoring
 
@@ -88,7 +91,7 @@ You can also just open `public/index.html` in a browser — everything works off
 public/index.html                    the list of grades, subjects and semesters
 public/lop6/tinhoc/hk1/index.html    the whole exam: layout, styles, question bank and logic
 public/lop6/tinhoc/hk1/images/       9 figures referenced by questions
+public/lop6/tinhoc/hk1/*.xlsx        the source bank this exam was built from
 server.js                            static file server for npm start
-Ngan_hang_cau_hoi_Tin_hoc_6.xlsx     source bank for lớp 6 Tin học HK I (not published)
 .github/workflows/pages.yml          deploys public/ to GitHub Pages on every push to main
 ```

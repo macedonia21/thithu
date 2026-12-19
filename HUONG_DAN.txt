@@ -20,5 +20,6 @@ CÁCH 3 - CHẠY NHƯ MỘT TRANG WEB TRONG NHÀ
 GHI CHÚ
 - Mỗi đề nằm trong một thư mục riêng: public/<lớp>/<môn>/<học kỳ>/. Thêm đề mới thì tạo thêm
   thư mục và thêm một dòng liên kết trong public/index.html.
-- File Ngan_hang_cau_hoi_Tin_hoc_6.xlsx là dữ liệu gốc của Tin học lớp 6 học kỳ I. Sửa file Excel
-  KHÔNG làm thay đổi trang web; phải cập nhật lại dữ liệu trong public/lop6/tinhoc/hk1/index.html.
+- File gốc của mỗi đề nằm ngay trong thư mục của đề đó, ví dụ:
+  public/lop6/tinhoc/hk1/Ngan_hang_cau_hoi_Tin_hoc_6.xlsx. Sửa file Excel KHÔNG làm thay đổi
+  trang web; phải cập nhật lại dữ liệu trong public/lop6/tinhoc/hk1/index.html.
