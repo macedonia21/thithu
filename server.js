@@ -26,7 +26,7 @@ createServer((req, res) => {
   createReadStream(file).pipe(res);
 }).listen(process.env.PORT || 3000, '0.0.0.0', function () {
   const port = this.address().port;
-  console.log('Thi thử Tin học 6 đang chạy tại:');
+  console.log('Thi thử đang chạy tại:');
   console.log(`  Máy này:        http://localhost:${port}`);
   const lanAddresses = Object.values(networkInterfaces())
     .flat()

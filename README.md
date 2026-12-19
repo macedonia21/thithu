@@ -1,10 +1,27 @@
-# Thi thử Tin học 6
+# Thi thử
 
-A mock-exam website for the Vietnamese Grade 6 Informatics curriculum. It builds a random paper
-from a question bank, times it, marks it and shows a full answer review — all in one HTML file
-that also works offline.
+Mock-exam websites for the Vietnamese secondary curriculum, one page per subject per grade.
+Each exam builds a random paper from a question bank, times it, marks it and shows a full answer
+review — all in one HTML file that also works offline.
 
-**Live site:** https://macedonia21.github.io/tinhoc6/
+**Live site:** https://macedonia21.github.io/thithu/
+
+## Subjects
+
+Every exam lives at `public/<lớp>/<môn>/<học kỳ>/`.
+
+| Grade | Subject | Semester | Path |
+|---|---|---|---|
+| Lớp 6 | Tin học | Học kỳ I | [`lop6/tinhoc/hk1/`](public/lop6/tinhoc/hk1/index.html) |
+| Lớp 6 | Tin học | Học kỳ II | — not written yet |
+
+The root page (`public/index.html`) is a plain list of links: adding a semester means adding one
+`<a class="sub">`, adding a subject means copying the `<h3>` + `<div class="subs">` block, and
+adding a grade means copying the `<section class="card">`. A semester with no paper yet is a
+`<span class="sub off">` rather than a dead link.
+
+Each semester is a self-contained folder — its own `index.html`, its own `images/`, its own
+question bank — so nothing is shared and no two exams can interfere with each other.
 
 ## What a student can do
 
@@ -17,9 +34,10 @@ that also works offline.
 | Sau đó | Retake the same paper, build a new one, print the result or export it to CSV |
 
 Work in progress is saved to the browser, so closing the tab does not lose the paper —
-**Tiếp tục bài đang làm** picks it up again.
+**Tiếp tục bài đang làm** picks it up again. Each subject saves under its own key
+(`thithu_<lớp>_<môn>_<học kỳ>_v1`), so a paused paper never overwrites another exam's.
 
-## Question bank
+## Question bank — Lớp 6 Tin học, Học kỳ I
 
 | | Count |
 |---|---|
@@ -30,7 +48,7 @@ Work in progress is saved to the browser, so closing the tab does not lose the p
 
 The bank lives in `Ngan_hang_cau_hoi_Tin_hoc_6.xlsx` and is embedded in the page as a `BANK`
 object, so the site needs no server or network. **Editing the spreadsheet does not change the
-site** — the `BANK` object in `public/index.html` has to be regenerated from it.
+site** — the `BANK` object in `public/lop6/tinhoc/hk1/index.html` has to be regenerated from it.
 
 ### Scoring
 
@@ -44,12 +62,14 @@ A paper of 20 trắc nghiệm + 5 đúng/sai is therefore 40 items, half of them
 - Bài 4, 5 and 6 have **no multiple-choice questions** — only đúng/sai. Choosing just those
   lessons with the default settings fails with "Không đủ câu".
 - `MC_Bai01_VD_005` and `MC_Bai01_VD_006` refer to a "bảng chỉ dẫn" figure that was never
-  extracted from the source document, so they cannot be answered as they stand.
-- `MC_Bai02_VD_007` has two identical options (B and C).
+  extracted from the source document; they are answerable from the wording alone.
+- `MC_Bai02_VD_007` has two identical options (B and C). The key is D, so marking is unaffected.
 - `MC_Bai03_VD_008` states 5 GB per hour of film, which gives 273 films on a 2 TB disk;
   the key says 341, which only works at 4 GB per hour.
 - No question has an explanation (`Giai_thich` is empty everywhere), so the review shows
   right and wrong but never why.
+
+All of these are known and deliberately left as they are in the source document.
 
 ## Running it locally
 
@@ -65,9 +85,10 @@ You can also just open `public/index.html` in a browser — everything works off
 ## Project structure
 
 ```
-public/index.html        the whole app: layout, styles, question bank and logic
-public/images/           9 figures referenced by questions
-server.js                static file server for npm start
-Ngan_hang_cau_hoi_Tin_hoc_6.xlsx   source question bank (not published)
-.github/workflows/pages.yml        deploys public/ to GitHub Pages on every push to main
+public/index.html                    the list of grades, subjects and semesters
+public/lop6/tinhoc/hk1/index.html    the whole exam: layout, styles, question bank and logic
+public/lop6/tinhoc/hk1/images/       9 figures referenced by questions
+server.js                            static file server for npm start
+Ngan_hang_cau_hoi_Tin_hoc_6.xlsx     source bank for lớp 6 Tin học HK I (not published)
+.github/workflows/pages.yml          deploys public/ to GitHub Pages on every push to main
 ```

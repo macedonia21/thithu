@@ -1,7 +1,7 @@
-# Thi thử Tin học 6 (tinhoc6) — working notes
+# Thi thử (thithu) — working notes
 
 Static mock-exam site served from `public/`, deployed to GitHub Pages
-(https://macedonia21.github.io/tinhoc6/) by `.github/workflows/pages.yml` on every push to `main`.
+(https://macedonia21.github.io/thithu/) by `.github/workflows/pages.yml` on every push to `main`.
 `npm start` serves it locally (also on the LAN); `npm test` runs `node --test`.
 
 ## Working with the owner
@@ -10,8 +10,20 @@ Static mock-exam site served from `public/`, deployed to GitHub Pages
 - Verify in the browser before reporting done: start a paper, answer it, submit, open
   **Xem chi tiết**; check light and dark theme and phone width (375px); nothing may overflow.
 
-## How the app is put together
-- Everything is in `public/index.html`: one `<style>`, the `BANK` object, then the logic.
+## Layout
+- `public/index.html` is a plain list of links — no build step, no shared JS. One
+  `<a class="sub">` per semester, one `<h3>` + `<div class="subs">` per subject, one
+  `<section class="card">` per grade. Links must point at `.../index.html`, never at the folder —
+  under `file://` a folder link only lists the files. A semester with no paper yet is a
+  `<span class="sub off">`, not a dead link.
+- Every exam is a self-contained folder `public/<lớp>/<môn>/<học kỳ>/` holding its own
+  `index.html`, its own `images/` and its own question bank. Nothing is shared, so adding Toán,
+  Lớp 7 or HK II cannot break what is already there. Currently: `public/lop6/tinhoc/hk1/`.
+- All of github.io is **one origin**, so every exam shares one `localStorage`. Each page must use
+  its own key, `thithu_<lớp>_<môn>_<học kỳ>_v1`, or exams overwrite each other's saved papers.
+
+## How an exam page is put together
+- Everything is in the subject's `index.html`: one `<style>`, the `BANK` object, then the logic.
   It is written as long minified-looking lines on purpose — keep that style when editing.
 - Three sections (`#setup`, `#exam`, `#result`) are shown one at a time by toggling `.hidden`.
 - `BANK.mc` (70 questions), `BANK.tf` (30 situations) and `BANK.details` (120 sub-statements,
@@ -24,9 +36,13 @@ Static mock-exam site served from `public/`, deployed to GitHub Pages
 - State is saved to `localStorage` on every answer through the `LS` helper, which swallows
   storage errors — never call `localStorage` directly, or the page breaks where storage is
   blocked (Safari on `file://`, blocked site data).
+- Image paths inside `BANK` are relative (`images/...`), so the page and its `images/` folder
+  must always move together.
 
-## The question bank
-- `Ngan_hang_cau_hoi_Tin_hoc_6.xlsx` is the source, but the site reads only the `BANK` object
-  embedded in `public/index.html`. Changing the spreadsheet alone changes nothing.
-- The bank was converted from a Word document and still carries defects — see "Known gaps in
-  the content" in `README.md` before trusting a question or an answer key.
+## The question banks
+- `Ngan_hang_cau_hoi_Tin_hoc_6.xlsx` is the source for lớp 6 Tin học, but the site reads only the
+  `BANK` object embedded in `public/lop6/tinhoc/hk1/index.html`. Changing the spreadsheet alone
+  changes nothing.
+- That bank was converted from a Word document and still carries defects — see "Known gaps in
+  the content" in `README.md` before trusting a question or an answer key. The owner has
+  reviewed them and chosen to leave them as they are.
