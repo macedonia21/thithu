@@ -1,1 +1,5 @@
 node_modules/
+
+# Scans of the source đề cương: they carry pupils' handwriting and names,
+# and this repository is public. Keep them locally, never commit them.
+decuong/**/*.pdf

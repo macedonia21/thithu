@@ -18,7 +18,15 @@ Static mock-exam site served from `public/`, deployed to GitHub Pages
   `<span class="sub off">`, not a dead link.
 - Every exam is a self-contained folder `public/<lớp>/<môn>/<học kỳ>/` holding its own
   `index.html`, its own `images/` and its own question bank. Nothing is shared, so adding Toán,
-  Lớp 7 or HK II cannot break what is already there. Currently: `public/lop6/tinhoc/hk1/`.
+  Lớp 7 or HK II cannot break what is already there. Currently: `public/lop6/tinhoc/hk1/` and
+  `public/lop6/lichsudialy/hk1/`. A new subject is a copy of an existing page with five things
+  changed: the `<title>`, the `<h1>`, `KEY`, the CSV filename and the `BANK` object — see
+  "The bank format" in `README.md`.
+- The two pages are **no longer identical**. Lịch sử và Địa lí renders `Giai_thich` for each
+  đúng/sai sub-statement in the review, caps `tfCount` at 4 because its bank is small, and drops
+  the *Vận dụng* checkbox because its bank has no VD question — a filter that can only fail.
+  Tin học has sub-statement explanations nowhere and VD questions everywhere, so none of this
+  was ported. Check a bank's own `Muc_do` spread before copying the Mức độ block to a new page.
 - All of github.io is **one origin**, so every exam shares one `localStorage`. Each page must use
   its own key, `thithu_<lớp>_<môn>_<học kỳ>_v1`, or exams overwrite each other's saved papers.
 
@@ -47,3 +55,10 @@ Static mock-exam site served from `public/`, deployed to GitHub Pages
 - That bank was converted from a Word document and still carries defects — see "Known gaps in
   the content" in `README.md` before trusting a question or an answer key. The owner has
   reviewed them and chosen to leave them as they are.
+- The Lịch sử và Địa lí bank came from a **scan with handwritten answers**. That scan is
+  **not in the repository**: it shows a pupil's handwriting and name, and this repo is public,
+  so `.gitignore` blocks `decuong/**/*.pdf`. Keeping a scan out of `public/` only stops GitHub
+  Pages serving it — the repo itself is still world-readable. Never commit one.
+  Its Địa lí half had no answer key at all, so those answers were written from the curriculum,
+  and five Lịch sử answers contradict the handwriting. All of this is listed under "Known gaps"
+  in `README.md`; do not quietly change an answer without saying so there.

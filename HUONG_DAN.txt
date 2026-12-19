@@ -2,13 +2,14 @@ THI THỬ
 
 CÁCH 1 - MỞ TRÊN MẠNG (không cần tải gì)
 Vào địa chỉ: https://macedonia21.github.io/thithu/
-Chọn lớp, chọn môn rồi chọn học kỳ. Hiện có: Lớp 6 - Tin học - Học kỳ I.
-Vào thẳng: https://macedonia21.github.io/thithu/lop6/tinhoc/hk1/
+Chọn lớp, chọn môn rồi chọn học kỳ. Hiện có:
+  - Lớp 6 - Tin học - Học kỳ I: https://macedonia21.github.io/thithu/lop6/tinhoc/hk1/
+  - Lớp 6 - Lịch sử và Địa lí - Học kỳ I: https://macedonia21.github.io/thithu/lop6/lichsudialy/hk1/
 
 CÁCH 2 - MỞ OFFLINE TỪ MÁY
 1. Giải nén toàn bộ thư mục, giữ nguyên cấu trúc bên trong.
 2. Mở file public/index.html bằng Microsoft Edge hoặc Google Chrome, rồi bấm vào đề muốn thi.
-   (Hoặc mở thẳng public/lop6/tinhoc/hk1/index.html.)
+   (Hoặc mở thẳng public/lop6/tinhoc/hk1/index.html, public/lop6/lichsudialy/hk1/index.html.)
 3. Trang đã đóng gói sẵn dữ liệu từ Excel nên chạy được khi không có mạng.
 4. Không đổi tên hoặc di chuyển thư mục public/lop6/tinhoc/hk1/images.
 
