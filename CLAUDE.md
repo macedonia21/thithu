@@ -19,7 +19,11 @@ Static mock-exam site served from `public/`, deployed to GitHub Pages
 - Every exam is a self-contained folder `public/<lớp>/<môn>/<học kỳ>/` holding its own
   `index.html`, its own `images/` and its own question bank. Nothing is shared, so adding Toán,
   Lớp 7 or HK II cannot break what is already there. Currently: `public/lop6/tinhoc/hk1/` and
-  `public/lop6/lichsudialy/hk1/`. A new subject is a copy of an existing page with five things
+  `public/lop6/lichsudialy/hk1/`. `public/lop6/giaoduccongdan/hk1/` holds **a question bank with
+  no page yet** — nothing links to it and `public/index.html` does not list it, so do not treat
+  it as a third exam until its `index.html` exists. Its bank is 20 NB / 20 TH with no VD, so that
+  page will want the Mức độ block without *Vận dụng*, like Lịch sử và Địa lí.
+  A new subject is a copy of an existing page with five things
   changed: the `<title>`, the `<h1>`, `KEY`, the CSV filename and the `BANK` object — see
   "The bank format" in `README.md`.
 - The two pages are **no longer identical**. Lịch sử và Địa lí renders `Giai_thich` for each
@@ -63,3 +67,10 @@ Static mock-exam site served from `public/`, deployed to GitHub Pages
   Its Địa lí half had no answer key at all, so those answers were written from the curriculum,
   and five Lịch sử answers contradict the handwriting. All of this is listed under "Known gaps"
   in `README.md`; do not quietly change an answer without saying so there.
+- The Giáo dục công dân bank came from a **5-page phone scan with no text layer**, read off the
+  images. Its 12 hand-marked đúng/sai ý all agree with the passages, so nothing contradicts the
+  scan — but the đề cương itself is defective: Câu 15, 23 and 35 each have more than one correct
+  answer, Câu 25 defines *lẽ phải* while offering only *sự thật*, and Câu 39 only works because
+  the teacher struck out its "không". The owner reviewed these and chose to keep the marked
+  answers. Twenty of the 32 đúng/sai ý were written from the curriculum. All of it is under
+  "Known gaps" in `README.md`.

@@ -16,6 +16,8 @@ Every exam lives at `public/<lớp>/<môn>/<học kỳ>/`.
 | Lớp 6 | Tin học | Học kỳ II | — not written yet |
 | Lớp 6 | Lịch sử và Địa lí | Học kỳ I | [`lop6/lichsudialy/hk1/`](public/lop6/lichsudialy/hk1/index.html) |
 | Lớp 6 | Lịch sử và Địa lí | Học kỳ II | — not written yet |
+| Lớp 6 | Giáo dục công dân | Học kỳ I | — question bank only, no page yet |
+| Lớp 6 | Giáo dục công dân | Học kỳ II | — not written yet |
 
 The root page (`public/index.html`) is a plain list of links: adding a semester means adding one
 `<a class="sub">`, adding a subject means copying the `<h3>` + `<div class="subs">` block, and
@@ -115,6 +117,55 @@ Lesson numbers run continuously across the two halves — Lịch sử keeps the 
   (Câu 24–25 phần Địa lí), which compute values from a data table. The page supports only
   multiple-choice and đúng/sai.
 
+## Question bank — Lớp 6 Giáo dục công dân, Học kỳ I
+
+| | Count |
+|---|---|
+| Trắc nghiệm | 40 — Bài 1 (4), Bài 2 (4), Bài 3 (6), Bài 4 (10), Bài 5 (8), Bài 6 (8) |
+| Đúng/Sai | 8 — tình huống, one per passage |
+| Ý đúng/sai | 32 — 4 ý mỗi câu |
+| Câu có hình | 0 |
+
+**There is no exam page for this subject yet** — only
+`public/lop6/giaoduccongdan/hk1/Ngan_hang_cau_hoi_Giao_duc_cong_dan_6.xlsx`. Nothing links to it
+and `public/index.html` does not list it. Building the page is the Tin học page with this `BANK`;
+see "The bank format" below.
+
+Built from a 5-page scan of the school's **Đề cương ôn tập cuối học kì 1**, which has no text
+layer — it is five phone photos, so the questions were read off the images. Every row has a
+`Giai_thich`, including each đúng/sai sub-statement. The six lessons are the whole HK I syllabus,
+numbered 1–6 as in the textbook, so the **Chọn bài** checkboxes do not collide.
+
+### Known gaps in the content
+
+- **Three questions have more than one correct answer.** This is the đề cương's own defect, not a
+  transcription error. Câu 15 (both B and D fail to reflect the meaning of tôn trọng sự thật),
+  Câu 35 (C "Không che giấu sự thật" is as valid as B) and Câu 23, where the SGK lists *hời hợt,
+  cẩu thả* and *qua loa, đại khái* alongside *lười biếng* as the opposite of siêng năng, kiên trì,
+  so A, C and D are all defensible. The bank keeps the marked answer and records the rest in
+  `Ghi_chu`. **The owner has reviewed these and chosen to leave them as they are.**
+- **Câu 25 defines the wrong term.** "Những điều được cho là đúng đắn, phù hợp với đạo lý và lợi
+  ích chung của xã hội" is the SGK's definition of *lẽ phải*, which is not among the four options.
+  B *Sự thật* is the intended key.
+- **Câu 39 had its "không" struck out by hand** on the scan. The bank uses the corrected stem,
+  which is what makes the circled answer C right.
+- **Câu 4 was left unmarked** on the scan; its answer comes from the SGK definition.
+- **Twenty of the 32 đúng/sai statements are not from the source.** Only Câu 2, 3 and 4 are marked
+  by hand (12 ý) — and all 12 match what the passages support. The other 20, in Câu 1, 5, 6, 7 and
+  8, were written from the curriculum. Two of them are a judgement call rather than a certainty:
+  Câu 5 ý a and Câu 8 ý b, both flagged in `Ghi_chu`. Câu 8 comes out with all four ý *Đúng*.
+- **Difficulty levels were assigned when the bank was built**, not taken from the source. The
+  split is 20 NB and 20 TH with no Vận dụng, so this page should drop the *Vận dụng* checkbox as
+  the Lịch sử và Địa lí page does.
+- **Three pairs of questions nearly repeat each other** and a paper can draw both: Câu 9 and 36
+  share a stem word for word, Câu 12 and 39 share one once Câu 39 is corrected, and Câu 4 and 5
+  ask the same definition two ways. Option A of Câu 12 is also the *correct* answer of Câu 32,
+  because the two questions are opposites.
+- The source's answer key is heavily A-weighted (20 of 40). Harmless, since `start()` shuffles
+  each question's options.
+- **Left out of the bank:** Phần III, the six tự luận prompts. The page supports only
+  multiple-choice and đúng/sai.
+
 ## The bank format
 
 A new subject is the Tin học page with a different `BANK` — the engine itself is
@@ -158,6 +209,7 @@ public/lop6/tinhoc/hk1/index.html    the whole exam: layout, styles, question ba
 public/lop6/tinhoc/hk1/images/       9 figures referenced by questions
 public/lop6/tinhoc/hk1/*.xlsx        the source bank this exam was built from
 public/lop6/lichsudialy/hk1/         the Lịch sử và Địa lí exam and its source bank
+public/lop6/giaoduccongdan/hk1/      a question bank only — no exam page yet
 decuong/                             sources the banks were built from — local only, never committed
 server.js                            static file server for npm start
 .github/workflows/pages.yml          deploys public/ to GitHub Pages on every push to main
