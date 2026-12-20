@@ -16,7 +16,7 @@ Every exam lives at `public/<lớp>/<môn>/<học kỳ>/`.
 | Lớp 6 | Tin học | Học kỳ II | — not written yet |
 | Lớp 6 | Lịch sử và Địa lí | Học kỳ I | [`lop6/lichsudialy/hk1/`](public/lop6/lichsudialy/hk1/index.html) |
 | Lớp 6 | Lịch sử và Địa lí | Học kỳ II | — not written yet |
-| Lớp 6 | Giáo dục công dân | Học kỳ I | — question bank only, no page yet |
+| Lớp 6 | Giáo dục công dân | Học kỳ I | [`lop6/giaoduccongdan/hk1/`](public/lop6/giaoduccongdan/hk1/index.html) |
 | Lớp 6 | Giáo dục công dân | Học kỳ II | — not written yet |
 
 The root page (`public/index.html`) is a plain list of links: adding a semester means adding one
@@ -126,10 +126,9 @@ Lesson numbers run continuously across the two halves — Lịch sử keeps the 
 | Ý đúng/sai | 32 — 4 ý mỗi câu |
 | Câu có hình | 0 |
 
-**There is no exam page for this subject yet** — only
-`public/lop6/giaoduccongdan/hk1/Ngan_hang_cau_hoi_Giao_duc_cong_dan_6.xlsx`. Nothing links to it
-and `public/index.html` does not list it. Building the page is the Tin học page with this `BANK`;
-see "The bank format" below.
+The page is a copy of the Lịch sử và Địa lí one — it inherits the per-statement `Giai_thich`
+in the review and the Mức độ block without *Vận dụng*. Only **Số câu đúng/sai** differs: capped at
+8 and defaulting to 4, because this bank has 8 situations rather than 4.
 
 Built from a 5-page scan of the school's **Đề cương ôn tập cuối học kì 1**, which has no text
 layer — it is five phone photos, so the questions were read off the images. Every row has a
@@ -155,8 +154,8 @@ numbered 1–6 as in the textbook, so the **Chọn bài** checkboxes do not coll
   8, were written from the curriculum. Two of them are a judgement call rather than a certainty:
   Câu 5 ý a and Câu 8 ý b, both flagged in `Ghi_chu`. Câu 8 comes out with all four ý *Đúng*.
 - **Difficulty levels were assigned when the bank was built**, not taken from the source. The
-  split is 20 NB and 20 TH with no Vận dụng, so this page should drop the *Vận dụng* checkbox as
-  the Lịch sử và Địa lí page does.
+  split is 20 NB and 20 TH with no Vận dụng, so the **Mức độ trắc nghiệm** filter offers only
+  *Nhận biết* and *Thông hiểu*.
 - **Three pairs of questions nearly repeat each other** and a paper can draw both: Câu 9 and 36
   share a stem word for word, Câu 12 and 39 share one once Câu 39 is corrected, and Câu 4 and 5
   ask the same definition two ways. Option A of Câu 12 is also the *correct* answer of Câu 32,
@@ -209,7 +208,7 @@ public/lop6/tinhoc/hk1/index.html    the whole exam: layout, styles, question ba
 public/lop6/tinhoc/hk1/images/       9 figures referenced by questions
 public/lop6/tinhoc/hk1/*.xlsx        the source bank this exam was built from
 public/lop6/lichsudialy/hk1/         the Lịch sử và Địa lí exam and its source bank
-public/lop6/giaoduccongdan/hk1/      a question bank only — no exam page yet
+public/lop6/giaoduccongdan/hk1/      the Giáo dục công dân exam and its source bank
 decuong/                             sources the banks were built from — local only, never committed
 server.js                            static file server for npm start
 .github/workflows/pages.yml          deploys public/ to GitHub Pages on every push to main

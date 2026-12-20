@@ -18,15 +18,15 @@ Static mock-exam site served from `public/`, deployed to GitHub Pages
   `<span class="sub off">`, not a dead link.
 - Every exam is a self-contained folder `public/<lớp>/<môn>/<học kỳ>/` holding its own
   `index.html`, its own `images/` and its own question bank. Nothing is shared, so adding Toán,
-  Lớp 7 or HK II cannot break what is already there. Currently: `public/lop6/tinhoc/hk1/` and
-  `public/lop6/lichsudialy/hk1/`. `public/lop6/giaoduccongdan/hk1/` holds **a question bank with
-  no page yet** — nothing links to it and `public/index.html` does not list it, so do not treat
-  it as a third exam until its `index.html` exists. Its bank is 20 NB / 20 TH with no VD, so that
-  page will want the Mức độ block without *Vận dụng*, like Lịch sử và Địa lí.
+  Lớp 7 or HK II cannot break what is already there. Currently: `public/lop6/tinhoc/hk1/`,
+  `public/lop6/lichsudialy/hk1/` and `public/lop6/giaoduccongdan/hk1/`.
   A new subject is a copy of an existing page with five things
   changed: the `<title>`, the `<h1>`, `KEY`, the CSV filename and the `BANK` object — see
   "The bank format" in `README.md`.
-- The two pages are **no longer identical**. Lịch sử và Địa lí renders `Giai_thich` for each
+- Giáo dục công dân is a copy of **Lịch sử và Địa lí**, not of Tin học, so it inherits both
+  divergences below; its only further change is `tfCount` capped at 8 (default 4), since its bank
+  has 8 đúng/sai situations. Copy from the page whose bank looks most like the new one.
+- The pages are **no longer identical**. Lịch sử và Địa lí renders `Giai_thich` for each
   đúng/sai sub-statement in the review, caps `tfCount` at 4 because its bank is small, and drops
   the *Vận dụng* checkbox because its bank has no VD question — a filter that can only fail.
   Tin học has sub-statement explanations nowhere and VD questions everywhere, so none of this
