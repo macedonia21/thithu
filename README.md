@@ -18,6 +18,8 @@ Every exam lives at `public/<lớp>/<môn>/<học kỳ>/`.
 | Lớp 6 | Lịch sử và Địa lí | Học kỳ II | — not written yet |
 | Lớp 6 | Giáo dục công dân | Học kỳ I | [`lop6/giaoduccongdan/hk1/`](public/lop6/giaoduccongdan/hk1/index.html) |
 | Lớp 6 | Giáo dục công dân | Học kỳ II | — not written yet |
+| Lớp 6 | Vật lí (KHTN) | Học kỳ I | bank only — `public/lop6/vatly/hk1/`, page not written yet |
+| Lớp 6 | Sinh học (KHTN) | Học kỳ I | bank only — `public/lop6/sinhhoc/hk1/`, page not written yet |
 
 The root page (`public/index.html`) is a plain list of links: adding a semester means adding one
 `<a class="sub">`, adding a subject means copying the `<h3>` + `<div class="subs">` block, and
@@ -165,6 +167,88 @@ numbered 1–6 as in the textbook, so the **Chọn bài** checkboxes do not coll
 - **Left out of the bank:** Phần III, the six tự luận prompts. The page supports only
   multiple-choice and đúng/sai.
 
+## Question bank — Lớp 6 Vật lí (KHTN), Học kỳ I
+
+| | Count |
+|---|---|
+| Trắc nghiệm | 32 — Bài 1 (5), Bài 2 (6), Bài 3 (5), Bài 4 (6), Bài 5 (3), Bài 6 (2), Bài 7 (5) |
+| Đúng/Sai | 0 — the đề cương has no such section |
+| Câu có hình | 1 — Câu 31 |
+
+Built from an 8-page scan of **Đề cương ôn tập học kì 1, KHTN 6 — chủ đề Năng lượng và sự biến
+đổi**. The source marks its key with a green highlighter on the option letter; where a letter is
+highlighted *and* struck with a pen ✗, the highlight was cancelled and another option is the key
+(Câu 19, 22, 23, 29). Every row has a `Giai_thich`.
+
+This is the first bank with all three levels — 16 NB, 9 TH, 7 VD — because seven questions are
+genuine calculations (unit conversion, reading a balance, arithmetic on times). A page built from
+it should therefore keep the *Vận dụng* checkbox that Lịch sử và Địa lí drops.
+
+It is also the first bank since Tin học with a figure: Câu 31 shows two blocks with their velocity
+and force arrows, cropped from the scan to
+`public/lop6/vatly/hk1/images/MC_Bai07_TH_001.png`.
+
+### Known gaps in the content
+
+- **Two marked answers contradict the physics.** The bank uses the curriculum answer and records
+  the disagreement in `Ghi_chu` — it does not silently follow the scan.
+  - **Câu 5** is highlighted **D** *"Giá trị được lặp lại nhiều lần nhất"*. The SGK rule is that
+    repeated measurements are averaged, so the bank uses **C** *"Giá trị trung bình của tất cả các
+    giá trị đo được"*.
+  - **Câu 9** is highlighted **C** *"Tổng khối lượng của các quả cân đặt trên đĩa"*. The stem says
+    the balance has a **đòn cân phụ**, so the rider's value must be added: the bank uses **D**.
+
+  Neither highlight carries a cancelling ✗, so these are the đề cương's own errors rather than a
+  misreading of the scan. **They need the teacher's confirmation.**
+- **Lesson numbers 1–7 were assigned when the bank was built.** The đề cương groups its questions
+  by topic without numbering them, so the **Chọn bài** labels are the topic names, not SGK bài
+  numbers.
+- **Difficulty levels were assigned too**, not taken from the source.
+- **Câu 25 and Câu 27 are a matched pair** — the same question asked about lực không tiếp xúc and
+  lực tiếp xúc. Their four options differ, so a paper that draws both gives nothing away.
+- **Left out of the bank:** the tự luận part, Câu 1–11 across pages 4–8, including the force-diagram
+  drawings. The page supports only multiple-choice and đúng/sai.
+
+## Question bank — Lớp 6 Sinh học (KHTN), Học kỳ I
+
+| | Count |
+|---|---|
+| Trắc nghiệm | 40 — Bài 20 (4), Bài 22 (6), Bài 23 (8), Bài 25 (8), Bài 26 (5), Bài 27 (9) |
+| Đúng/Sai | 0 — the đề cương has no such section |
+| Câu có hình | 0 |
+
+Built from a 3-page scan of **Hướng dẫn ôn tập học kì 1, KHTN lớp 6 — phần Vật sống**. Same
+marking convention as the Vật lí scan: a green highlighter on the option letter, with a pen ✗
+cancelling it (Câu 8 only). The loose pen ✓ ticks float in the right margin and do not line up
+with the option they belong to — the highlight is what the key was read from.
+
+Unlike the other banks, the lesson numbers are the source's own: its closing line names **Bài 20**
+and **Bài 25**, which fixes the numbering to the SGK.
+
+### Known gaps in the content
+
+- **Three marked answers are wrong.** The bank uses the curriculum answer and records the
+  disagreement in `Ghi_chu`.
+  - **Câu 15** is highlighted **B** *"Nâng đỡ và liên kết các cơ quan"* — that is the function of
+    **mô liên kết**, not mô cơ. The bank uses **C** *"Co, dãn tạo nên sự vận động"*.
+  - **Câu 16** is highlighted **A** *"Mũi, thực quản, phổi"* — the thực quản is a digestive organ.
+    The bank uses **D** *"Mũi, khí quản, phổi"*.
+  - **Câu 18** is highlighted **B** *"Vì dạ dày có nhiều acid ăn mòn tế bào"*, which is not a
+    reason the whole body is affected. The bank uses **C** *"Vì các cơ quan phối hợp hoạt động với
+    nhau"*.
+
+  None of the three carries a cancelling ✗. **They need the teacher's confirmation.**
+- **Difficulty levels were assigned when the bank was built.** The split is 24 NB, 13 TH and only
+  3 VD, so a page built from this bank should either drop the *Vận dụng* checkbox, as Lịch sử và
+  Địa lí does, or expect it to return almost nothing.
+- **Three pairs of questions overlap** and a paper can draw both: Câu 2 and 3 (đa bào / đơn bào),
+  Câu 19 and 21 (đơn vị phân loại lớn nhất / nhỏ nhất, which share their vocabulary), and Câu 34
+  and 39, which only share wording. All are flagged in `Ghi_chu`.
+- The source's answer key is heavily C-weighted (18 of 40, against a single A). Harmless, since
+  `start()` shuffles each question's options.
+- **Left out of the bank:** nothing. The đề cương is 40 multiple-choice questions and ends at
+  Câu 40; it has no đúng/sai and no tự luận.
+
 ## The bank format
 
 A new subject is the Tin học page with a different `BANK` — the engine itself is
@@ -209,6 +293,8 @@ public/lop6/tinhoc/hk1/images/       9 figures referenced by questions
 public/lop6/tinhoc/hk1/*.xlsx        the source bank this exam was built from
 public/lop6/lichsudialy/hk1/         the Lịch sử và Địa lí exam and its source bank
 public/lop6/giaoduccongdan/hk1/      the Giáo dục công dân exam and its source bank
+public/lop6/vatly/hk1/               the Vật lí question bank and its one figure (no page yet)
+public/lop6/sinhhoc/hk1/             the Sinh học question bank (no page yet)
 decuong/                             sources the banks were built from — local only, never committed
 server.js                            static file server for npm start
 .github/workflows/pages.yml          deploys public/ to GitHub Pages on every push to main
