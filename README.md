@@ -18,8 +18,10 @@ Every exam lives at `public/<lớp>/<môn>/<học kỳ>/`.
 | Lớp 6 | Lịch sử và Địa lí | Học kỳ II | — not written yet |
 | Lớp 6 | Giáo dục công dân | Học kỳ I | [`lop6/giaoduccongdan/hk1/`](public/lop6/giaoduccongdan/hk1/index.html) |
 | Lớp 6 | Giáo dục công dân | Học kỳ II | — not written yet |
-| Lớp 6 | Vật lí (KHTN) | Học kỳ I | bank only — `public/lop6/vatly/hk1/`, page not written yet |
-| Lớp 6 | Sinh học (KHTN) | Học kỳ I | bank only — `public/lop6/sinhhoc/hk1/`, page not written yet |
+| Lớp 6 | Vật lí (KHTN) | Học kỳ I | [`lop6/vatly/hk1/`](public/lop6/vatly/hk1/index.html) |
+| Lớp 6 | Vật lí (KHTN) | Học kỳ II | — not written yet |
+| Lớp 6 | Sinh học (KHTN) | Học kỳ I | [`lop6/sinhhoc/hk1/`](public/lop6/sinhhoc/hk1/index.html) |
+| Lớp 6 | Sinh học (KHTN) | Học kỳ II | — not written yet |
 
 The root page (`public/index.html`) is a plain list of links: adding a semester means adding one
 `<a class="sub">`, adding a subject means copying the `<h3>` + `<div class="subs">` block, and
@@ -180,9 +182,12 @@ Built from an 8-page scan of **Đề cương ôn tập học kì 1, KHTN 6 — c
 highlighted *and* struck with a pen ✗, the highlight was cancelled and another option is the key
 (Câu 19, 22, 23, 29). Every row has a `Giai_thich`.
 
+The page is a copy of the Tin học one with the whole đúng/sai surface removed — see
+"Subjects with no đúng/sai" below.
+
 This is the first bank with all three levels — 16 NB, 9 TH, 7 VD — because seven questions are
-genuine calculations (unit conversion, reading a balance, arithmetic on times). A page built from
-it should therefore keep the *Vận dụng* checkbox that Lịch sử và Địa lí drops.
+genuine calculations (unit conversion, reading a balance, arithmetic on times), so the page keeps
+the *Vận dụng* checkbox that Lịch sử và Địa lí drops.
 
 It is also the first bank since Tin học with a figure: Câu 31 shows two blocks with their velocity
 and force arrows, cropped from the scan to
@@ -225,6 +230,10 @@ with the option they belong to — the highlight is what the key was read from.
 Unlike the other banks, the lesson numbers are the source's own: its closing line names **Bài 20**
 and **Bài 25**, which fixes the numbering to the SGK.
 
+The page is a copy of the Tin học one with the whole đúng/sai surface removed — see
+"Subjects with no đúng/sai" below. Its **Câu có hình** counter reads 0 and the *Có hình* review
+filter therefore returns nothing; both are left in place so the two KHTN pages stay identical.
+
 ### Known gaps in the content
 
 - **Three marked answers are wrong.** The bank uses the curriculum answer and records the
@@ -239,8 +248,9 @@ and **Bài 25**, which fixes the numbering to the SGK.
 
   None of the three carries a cancelling ✗. **They need the teacher's confirmation.**
 - **Difficulty levels were assigned when the bank was built.** The split is 24 NB, 13 TH and only
-  3 VD, so a page built from this bank should either drop the *Vận dụng* checkbox, as Lịch sử và
-  Địa lí does, or expect it to return almost nothing.
+  3 VD. The page keeps the *Vận dụng* checkbox anyway — dropping it, as Lịch sử và Địa lí does,
+  would put those three questions permanently out of reach — but a paper asking for Vận dụng
+  alone can hold at most three questions.
 - **Three pairs of questions overlap** and a paper can draw both: Câu 2 and 3 (đa bào / đơn bào),
   Câu 19 and 21 (đơn vị phân loại lớn nhất / nhỏ nhất, which share their vocabulary), and Câu 34
   and 39, which only share wording. All are flagged in `Ghi_chu`.
@@ -248,6 +258,24 @@ and **Bài 25**, which fixes the numbering to the SGK.
   `start()` shuffles each question's options.
 - **Left out of the bank:** nothing. The đề cương is 40 multiple-choice questions and ends at
   Câu 40; it has no đúng/sai and no tự luận.
+
+## Subjects with no đúng/sai
+
+Vật lí and Sinh học are the first subjects whose đề cương has no đúng/sai section at all, so
+`BANK.tf` and `BANK.details` are empty arrays. Left alone, the Tin học page would still offer
+**Loại đề → Chỉ đúng/sai** and a **Số câu đúng/sai** box that can only ever answer *"Không đủ câu"*,
+and the result card would report *"0/0 Ý đúng/sai đúng"*. Both pages therefore drop the
+user-facing đúng/sai surface:
+
+- the **Đúng/Sai** and **Ý đúng/sai** counters (the stats strip goes from four columns to two);
+- the **Loại đề** select, whose three options collapse to one;
+- the **Số câu đúng/sai** input, and the `type`/`nt`/`pt` branches of `start()`;
+- the two đúng/sai tiles in the result summary.
+
+What stays is the đúng/sai rendering, scoring, review and CSV code in `render()`, `calc()`,
+`renderReview()` and `exportCSV()`. It is unreachable while the bank holds no such question, and
+leaving it keeps these pages a recognisable copy of Tin học: a Học kỳ II bank with đúng/sai
+questions only needs the setup block put back.
 
 ## The bank format
 
@@ -293,8 +321,8 @@ public/lop6/tinhoc/hk1/images/       9 figures referenced by questions
 public/lop6/tinhoc/hk1/*.xlsx        the source bank this exam was built from
 public/lop6/lichsudialy/hk1/         the Lịch sử và Địa lí exam and its source bank
 public/lop6/giaoduccongdan/hk1/      the Giáo dục công dân exam and its source bank
-public/lop6/vatly/hk1/               the Vật lí question bank and its one figure (no page yet)
-public/lop6/sinhhoc/hk1/             the Sinh học question bank (no page yet)
+public/lop6/vatly/hk1/               the Vật lí exam, its source bank and its one figure
+public/lop6/sinhhoc/hk1/             the Sinh học exam and its source bank
 decuong/                             sources the banks were built from — local only, never committed
 server.js                            static file server for npm start
 .github/workflows/pages.yml          deploys public/ to GitHub Pages on every push to main

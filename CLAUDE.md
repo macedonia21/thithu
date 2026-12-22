@@ -26,12 +26,14 @@ Static mock-exam site served from `public/`, deployed to GitHub Pages
 - Giáo dục công dân is a copy of **Lịch sử và Địa lí**, not of Tin học, so it inherits both
   divergences below; its only further change is `tfCount` capped at 8 (default 4), since its bank
   has 8 đúng/sai situations. Copy from the page whose bank looks most like the new one.
-- **Vật lí and Sinh học have a bank but no page yet** (`public/lop6/vatly/hk1/`,
-  `public/lop6/sinhhoc/hk1/`). Neither bank has a single đúng/sai question, so whichever page they
-  get must cope with `BANK.tf` being empty — `tfCount` max 0 — which no existing page has had to do.
-  Vật lí is the one bank with a real NB/TH/VD spread and one figure, so copy **Tin học** for it;
-  Sinh học has 3 VD out of 40, so copy **Lịch sử và Địa lí** and drop the *Vận dụng* checkbox.
-  Neither is linked from `public/index.html` yet — do not add a link before the page exists.
+- **Vật lí and Sinh học are both copies of Tin học with the đúng/sai interface cut out**, because
+  their banks have no such question (`BANK.tf` is `[]`). Cut out: the Đúng/Sai and Ý đúng/sai
+  counters (stats strip drops to 2 columns), the whole **Loại đề** select, the **Số câu đúng/sai**
+  input, the `type`/`nt`/`pt` branches of `start()`, and the two đúng/sai tiles in the result
+  summary. **Left in on purpose:** the đúng/sai code in `render()`, `calc()`, `renderReview()` and
+  `exportCSV()` — dead while the bank has none, but it keeps the pages a readable copy of Tin học.
+  Apart from that the two differ only in the usual five places. Both keep the *Vận dụng* checkbox:
+  Vật lí has 7 VD, Sinh học 3.
 - The pages are **no longer identical**. Lịch sử và Địa lí renders `Giai_thich` for each
   đúng/sai sub-statement in the review, caps `tfCount` at 4 because its bank is small, and drops
   the *Vận dụng* checkbox because its bank has no VD question — a filter that can only fail.
