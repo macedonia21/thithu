@@ -19,21 +19,22 @@ Static mock-exam site served from `public/`, deployed to GitHub Pages
 - Every exam is a self-contained folder `public/<lớp>/<môn>/<học kỳ>/` holding its own
   `index.html`, its own `images/` and its own question bank. Nothing is shared, so adding Toán,
   Lớp 7 or HK II cannot break what is already there. Currently: `public/lop6/tinhoc/hk1/`,
-  `public/lop6/lichsudialy/hk1/` and `public/lop6/giaoduccongdan/hk1/`.
+  `public/lop6/lichsudialy/hk1/`, `public/lop6/giaoduccongdan/hk1/`, `public/lop6/vatly/hk1/`,
+  `public/lop6/sinhhoc/hk1/` and `public/lop6/hoahoc/hk1/`.
   A new subject is a copy of an existing page with five things
   changed: the `<title>`, the `<h1>`, `KEY`, the CSV filename and the `BANK` object — see
   "The bank format" in `README.md`.
 - Giáo dục công dân is a copy of **Lịch sử và Địa lí**, not of Tin học, so it inherits both
   divergences below; its only further change is `tfCount` capped at 8 (default 4), since its bank
   has 8 đúng/sai situations. Copy from the page whose bank looks most like the new one.
-- **Vật lí and Sinh học are both copies of Tin học with the đúng/sai interface cut out**, because
-  their banks have no such question (`BANK.tf` is `[]`). Cut out: the Đúng/Sai and Ý đúng/sai
+- **Vật lí, Sinh học and Hoá học are all copies of Tin học with the đúng/sai interface cut out**,
+  because their banks have no such question (`BANK.tf` is `[]`). Cut out: the Đúng/Sai and Ý đúng/sai
   counters (stats strip drops to 2 columns), the whole **Loại đề** select, the **Số câu đúng/sai**
   input, the `type`/`nt`/`pt` branches of `start()`, and the two đúng/sai tiles in the result
   summary. **Left in on purpose:** the đúng/sai code in `render()`, `calc()`, `renderReview()` and
   `exportCSV()` — dead while the bank has none, but it keeps the pages a readable copy of Tin học.
-  Apart from that the two differ only in the usual five places. Both keep the *Vận dụng* checkbox:
-  Vật lí has 7 VD, Sinh học 3.
+  Apart from that the three differ only in the usual five places. All keep the *Vận dụng*
+  checkbox: Vật lí has 7 VD, Sinh học 3, Hoá học 3.
 - The pages are **no longer identical**. Lịch sử và Địa lí renders `Giai_thich` for each
   đúng/sai sub-statement in the review, caps `tfCount` at 4 because its bank is small, and drops
   the *Vận dụng* checkbox because its bank has no VD question — a filter that can only fail.
@@ -87,5 +88,15 @@ Static mock-exam site served from `public/`, deployed to GitHub Pages
   On the Sinh học scan the loose pen ✓ ticks float in the margin and do **not** line up with the
   option they mark — read the highlight, not the tick. Five marked answers contradict the
   curriculum (Vật lí Câu 5 and 9; Sinh học Câu 15, 16 and 18) and none of the five is struck out.
-  The bank carries the curriculum answer with the disagreement in `Ghi_chu`, and `README.md` lists
-  every one; **the owner has not ruled on them yet.**
+  **The owner ruled on all five on 26/12/2026: Sinh học Câu 15 follows the scan, the other four
+  keep the curriculum answer.** So Sinh học Câu 15 is the one question whose key is the đề cương's
+  error on purpose — its `Giai_thich` says so to the pupil. Every one of the five records what the
+  scan marked in `Ghi_chu`, and `README.md` lists them all; do not "fix" Câu 15 back.
+- The Hoá học bank came from a **5-page phone scan of a printed workbook** ("Khoa học tự nhiên 6",
+  chủ đề *Chất và sự biến đổi của chất*, the end-of-term revision set, Câu 1–50). Its marking
+  convention is a third one: **the chosen letter is circled in purple ink**, and a circle struck
+  through with a diagonal line was abandoned (Câu 17 and Câu 18, where the pupil settled on the
+  right answer in the end). Loose ✓ ticks in the margin are not the key. Unlike the other two
+  KHTN banks **nothing here contradicts the curriculum** — all 50 marked answers check out — so
+  there is no open question on this subject. Its Bài 1–7 are topic groups assigned when the bank
+  was built, not SGK numbers, and they are *not* the same topics as Vật lí's Bài 1–7.

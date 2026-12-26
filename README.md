@@ -22,6 +22,8 @@ Every exam lives at `public/<lớp>/<môn>/<học kỳ>/`.
 | Lớp 6 | Vật lí (KHTN) | Học kỳ II | — not written yet |
 | Lớp 6 | Sinh học (KHTN) | Học kỳ I | [`lop6/sinhhoc/hk1/`](public/lop6/sinhhoc/hk1/index.html) |
 | Lớp 6 | Sinh học (KHTN) | Học kỳ II | — not written yet |
+| Lớp 6 | Hoá học (KHTN) | Học kỳ I | [`lop6/hoahoc/hk1/`](public/lop6/hoahoc/hk1/index.html) |
+| Lớp 6 | Hoá học (KHTN) | Học kỳ II | — not written yet |
 
 The root page (`public/index.html`) is a plain list of links: adding a semester means adding one
 `<a class="sub">`, adding a subject means copying the `<h3>` + `<div class="subs">` block, and
@@ -204,7 +206,8 @@ and force arrows, cropped from the scan to
     the balance has a **đòn cân phụ**, so the rider's value must be added: the bank uses **D**.
 
   Neither highlight carries a cancelling ✗, so these are the đề cương's own errors rather than a
-  misreading of the scan. **They need the teacher's confirmation.**
+  misreading of the scan. **The owner reviewed both on 26/12/2026 and chose to keep the
+  curriculum answer on each.**
 - **Lesson numbers 1–7 were assigned when the bank was built.** The đề cương groups its questions
   by topic without numbering them, so the **Chọn bài** labels are the topic names, not SGK bài
   numbers.
@@ -236,17 +239,20 @@ filter therefore returns nothing; both are left in place so the two KHTN pages s
 
 ### Known gaps in the content
 
-- **Three marked answers are wrong.** The bank uses the curriculum answer and records the
-  disagreement in `Ghi_chu`.
+- **Three marked answers contradict the curriculum.** None of the three carries a cancelling ✗,
+  so they are the đề cương's own errors rather than a misreading of the scan. The owner reviewed
+  all three on 26/12/2026 and **ruled Câu 15 one way and Câu 16 and 18 the other**; every one
+  records what the scan marked in `Ghi_chu`.
   - **Câu 15** is highlighted **B** *"Nâng đỡ và liên kết các cơ quan"* — that is the function of
-    **mô liên kết**, not mô cơ. The bank uses **C** *"Co, dãn tạo nên sự vận động"*.
+    **mô liên kết**, not mô cơ, and the curriculum answer is **C** *"Co, dãn tạo nên sự vận
+    động"*. **The owner chose to follow the scan, so the bank marks B correct.** Its `Giai_thich`
+    tells the pupil that B is the đề cương's answer and that most sources give C, so the page does
+    not teach the error silently.
   - **Câu 16** is highlighted **A** *"Mũi, thực quản, phổi"* — the thực quản is a digestive organ.
-    The bank uses **D** *"Mũi, khí quản, phổi"*.
+    The bank keeps the curriculum answer **D** *"Mũi, khí quản, phổi"*.
   - **Câu 18** is highlighted **B** *"Vì dạ dày có nhiều acid ăn mòn tế bào"*, which is not a
-    reason the whole body is affected. The bank uses **C** *"Vì các cơ quan phối hợp hoạt động với
-    nhau"*.
-
-  None of the three carries a cancelling ✗. **They need the teacher's confirmation.**
+    reason the whole body is affected. The bank keeps the curriculum answer **C** *"Vì các cơ quan
+    phối hợp hoạt động với nhau"*.
 - **Difficulty levels were assigned when the bank was built.** The split is 24 NB, 13 TH and only
   3 VD. The page keeps the *Vận dụng* checkbox anyway — dropping it, as Lịch sử và Địa lí does,
   would put those three questions permanently out of reach — but a paper asking for Vận dụng
@@ -259,12 +265,52 @@ filter therefore returns nothing; both are left in place so the two KHTN pages s
 - **Left out of the bank:** nothing. The đề cương is 40 multiple-choice questions and ends at
   Câu 40; it has no đúng/sai and no tự luận.
 
+## Question bank — Lớp 6 Hoá học (KHTN), Học kỳ I
+
+| | Count |
+|---|---|
+| Trắc nghiệm | 50 — Bài 1 (5), Bài 2 (4), Bài 3 (7), Bài 4 (11), Bài 5 (6), Bài 6 (8), Bài 7 (9) |
+| Đúng/Sai | 0 — the đề cương has no such section |
+| Câu có hình | 0 |
+
+Built from a 5-page phone scan of **Ôn tập kiểm tra cuối học kỳ 1 — KHTN lớp 6, chủ đề Chất và
+sự biến đổi của chất**, 50 multiple-choice questions ending at Câu 50. The marking convention is
+new again: **the chosen letter is circled in purple ink**, and a circle struck through with a
+diagonal line was abandoned in favour of another option (Câu 17 and Câu 18). The loose pen ✓
+ticks in the margin are not the key — read the circle.
+
+### Known gaps in the content
+
+- **Nothing in this bank contradicts the curriculum.** Every one of the 50 marked answers checks
+  out, including the two the pupil changed their mind on, so unlike Vật lí and Sinh học there is
+  no disputed key here. Câu 17's circles on A and D and Câu 18's circle on C are struck through;
+  both final answers (C and B) are the correct ones, and `Ghi_chu` records the crossings-out.
+- **Lesson numbers 1–7 were assigned when the bank was built.** The source is a workbook's
+  end-of-term revision set: it runs Câu 1–50 straight through under one chủ đề with no bài
+  numbering, so the **Chọn bài** labels are topic names (Vật thể và chất, Tính chất của chất, Ba
+  thể của chất và sự chuyển thể, Oxygen, Sự cháy và dập tắt đám cháy, Không khí, Ô nhiễm không
+  khí) rather than SGK bài numbers. Do not line them up with Vật lí's Bài 1–7, which are a
+  different subject's topics.
+- **Difficulty levels were assigned too**, since the source marks none: 24 NB, 23 TH and 3 VD.
+  The three *Vận dụng* questions are the calculations — Câu 29, 48 and 50 — so a paper asking for
+  Vận dụng alone can hold at most three questions. The page keeps the checkbox.
+- **Câu 12, 13 and 14 are one set** (nóng chảy / bay hơi / ngưng tụ) and share all four options,
+  so a paper drawing all three feels repetitive. The same goes for the pairs Câu 2 / Câu 3
+  (counting natural vs man-made objects), Câu 17 / Câu 18 (both list oxygen's properties) and
+  Câu 30 / Câu 33 (78% vs 21% of air). All are flagged in `Ghi_chu`.
+- The answer key leans on D (21 of 50, against 8 Bs). Harmless, since `start()` shuffles each
+  question's options before showing them.
+- **Left out of the bank:** nothing. The scan is 50 multiple-choice questions with no đúng/sai
+  and no tự luận.
+- Câu 17 and Câu 19 are fill-in-the-blank items in the source. The passage with its numbered
+  blanks is carried in the question stem, so they work as ordinary multiple choice.
+
 ## Subjects with no đúng/sai
 
-Vật lí and Sinh học are the first subjects whose đề cương has no đúng/sai section at all, so
+Vật lí, Sinh học and Hoá học are the subjects whose đề cương has no đúng/sai section at all, so
 `BANK.tf` and `BANK.details` are empty arrays. Left alone, the Tin học page would still offer
 **Loại đề → Chỉ đúng/sai** and a **Số câu đúng/sai** box that can only ever answer *"Không đủ câu"*,
-and the result card would report *"0/0 Ý đúng/sai đúng"*. Both pages therefore drop the
+and the result card would report *"0/0 Ý đúng/sai đúng"*. All three pages therefore drop the
 user-facing đúng/sai surface:
 
 - the **Đúng/Sai** and **Ý đúng/sai** counters (the stats strip goes from four columns to two);
@@ -276,6 +322,9 @@ What stays is the đúng/sai rendering, scoring, review and CSV code in `render(
 `renderReview()` and `exportCSV()`. It is unreachable while the bank holds no such question, and
 leaving it keeps these pages a recognisable copy of Tin học: a Học kỳ II bank with đúng/sai
 questions only needs the setup block put back.
+
+Apart from the bank itself, the three pages differ from one another in exactly four places: the
+`<title>`, the `<h1>`, `KEY` and the CSV filename.
 
 ## The bank format
 
@@ -323,6 +372,7 @@ public/lop6/lichsudialy/hk1/         the Lịch sử và Địa lí exam and its
 public/lop6/giaoduccongdan/hk1/      the Giáo dục công dân exam and its source bank
 public/lop6/vatly/hk1/               the Vật lí exam, its source bank and its one figure
 public/lop6/sinhhoc/hk1/             the Sinh học exam and its source bank
+public/lop6/hoahoc/hk1/              the Hoá học exam and its source bank
 decuong/                             sources the banks were built from — local only, never committed
 server.js                            static file server for npm start
 .github/workflows/pages.yml          deploys public/ to GitHub Pages on every push to main
