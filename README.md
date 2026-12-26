@@ -24,6 +24,8 @@ Every exam lives at `public/<lớp>/<môn>/<học kỳ>/`.
 | Lớp 6 | Sinh học (KHTN) | Học kỳ II | — not written yet |
 | Lớp 6 | Hoá học (KHTN) | Học kỳ I | [`lop6/hoahoc/hk1/`](public/lop6/hoahoc/hk1/index.html) |
 | Lớp 6 | Hoá học (KHTN) | Học kỳ II | — not written yet |
+| Lớp 6 | Khoa học tự nhiên (all three) | Học kỳ I | [`lop6/khoahoctunhien/hk1/`](public/lop6/khoahoctunhien/hk1/index.html) |
+| Lớp 6 | Khoa học tự nhiên (all three) | Học kỳ II | — not written yet |
 
 The root page (`public/index.html`) is a plain list of links: adding a semester means adding one
 `<a class="sub">`, adding a subject means copying the `<h3>` + `<div class="subs">` block, and
@@ -305,12 +307,68 @@ ticks in the margin are not the key — read the circle.
 - Câu 17 and Câu 19 are fill-in-the-blank items in the source. The passage with its numbered
   blanks is carried in the question stem, so they work as ordinary multiple choice.
 
+## Combined paper — Lớp 6 Khoa học tự nhiên, Học kỳ I
+
+| | Count |
+|---|---|
+| Trắc nghiệm | 122 — Vật lí 32, Sinh học 40, Hoá học 50 |
+| Đúng/Sai | 0 |
+| Câu có hình | 1 — Vật lí Câu 31 |
+| Mức độ | 64 NB, 45 TH, 13 VD |
+
+**No question here is new.** The bank is the Vật lí, Sinh học and Hoá học banks concatenated, each
+row copied word for word, so every defect and every ruling recorded under those three subjects
+above applies unchanged — including Sinh học Câu 15, which deliberately keeps the đề cương's
+answer. Fixing one of the three subjects therefore does **not** fix this page: the merged bank has
+to be rebuilt, or the two drift apart. `tools/build_khtn.py` is the script that does it; it
+reads the three `.xlsx` files, checks each row against the BANK embedded in that subject's own
+`index.html`, and refuses to build if the two disagree.
+
+Two fields are added to each row and two are rewritten:
+
+- `Mon` (`Vật lí` / `Sinh học` / `Hoá học`) and `Ma_mon` (`VL` / `SH` / `HH`), used for the setup
+  filter, the question header, the per-subject result tiles, the review filter and the CSV.
+- `ID` gains the subject code — `MC_Bai01_NB_001` becomes `MC_VL_Bai01_NB_001`. This is required,
+  not cosmetic: **Vật lí and Hoá học both number their lessons Bài 1–7**, for two unrelated sets of
+  topics, so without the code their IDs collide outright.
+- The one figure is copied into this folder's own `images/` and renamed to match its new ID, so
+  the page and its `images/` still travel together.
+
+`So_thu_tu_goc` is left alone, so a question still points back to its number in its own đề cương;
+it is only unique per subject, not across the merged bank.
+
+### How this page differs from the three it was built from
+
+Beyond the usual four places (`<title>`, `<h1>`, `KEY`, CSV filename), the merged page changes
+five things, all of them because one paper now spans three subjects:
+
+- **Chọn bài** is grouped into three blocks, one per subject, each with a heading checkbox that
+  toggles that subject's lessons at once. Checkbox values are `VL:1`, `HH:1` and so on rather than
+  a bare lesson number — again because Bài 1 is ambiguous here.
+- `start()` draws through `pickByMon()`, which splits the requested count **in proportion to how
+  many questions each subject has in range** (largest remainder, so the total is always exact): a
+  30-question paper over the whole bank gives 8 Vật lí, 10 Sinh học and 12 Hoá học. Without it a
+  random draw would quietly over-weight Hoá học, which holds 50 of the 122 questions. Narrowing
+  the lesson selection narrows the split with it, and a subject whose pool runs out passes its
+  remainder to the others.
+- With **Trộn câu hỏi** off, the paper is ordered by subject, then lesson, then original question
+  number. On the single-subject pages that checkbox only re-shuffles an already random draw, so
+  turning it off changed nothing; here it gives a paper that reads in curriculum order.
+- The result card gains one tile per subject in the paper (`8/10 Vật lí`), since a combined score
+  says nothing about which third needs the work.
+- Every question header and review item names its subject, the review filter gains **Chỉ Vật lí /
+  Chỉ Sinh học / Chỉ Hoá học**, and the CSV gains a `Môn` column.
+
+Everything else — scoring, the timer, saving, the navigator, printing — is the Hoá học page
+unchanged.
+
 ## Subjects with no đúng/sai
 
 Vật lí, Sinh học and Hoá học are the subjects whose đề cương has no đúng/sai section at all, so
-`BANK.tf` and `BANK.details` are empty arrays. Left alone, the Tin học page would still offer
+`BANK.tf` and `BANK.details` are empty arrays — and so is the Khoa học tự nhiên bank built from
+the three of them. Left alone, the Tin học page would still offer
 **Loại đề → Chỉ đúng/sai** and a **Số câu đúng/sai** box that can only ever answer *"Không đủ câu"*,
-and the result card would report *"0/0 Ý đúng/sai đúng"*. All three pages therefore drop the
+and the result card would report *"0/0 Ý đúng/sai đúng"*. All four pages therefore drop the
 user-facing đúng/sai surface:
 
 - the **Đúng/Sai** and **Ý đúng/sai** counters (the stats strip goes from four columns to two);
@@ -323,8 +381,9 @@ What stays is the đúng/sai rendering, scoring, review and CSV code in `render(
 leaving it keeps these pages a recognisable copy of Tin học: a Học kỳ II bank with đúng/sai
 questions only needs the setup block put back.
 
-Apart from the bank itself, the three pages differ from one another in exactly four places: the
-`<title>`, the `<h1>`, `KEY` and the CSV filename.
+Apart from the bank itself, the three single-subject pages differ from one another in exactly
+four places: the `<title>`, the `<h1>`, `KEY` and the CSV filename. The Khoa học tự nhiên page
+is a copy of the Hoá học one with five further changes, listed under its own heading above.
 
 ## The bank format
 
@@ -373,6 +432,7 @@ public/lop6/giaoduccongdan/hk1/      the Giáo dục công dân exam and its sou
 public/lop6/vatly/hk1/               the Vật lí exam, its source bank and its one figure
 public/lop6/sinhhoc/hk1/             the Sinh học exam and its source bank
 public/lop6/hoahoc/hk1/              the Hoá học exam and its source bank
+public/lop6/khoahoctunhien/hk1/      the combined KHTN exam: the three banks above, merged
 decuong/                             sources the banks were built from — local only, never committed
 server.js                            static file server for npm start
 .github/workflows/pages.yml          deploys public/ to GitHub Pages on every push to main

@@ -20,7 +20,8 @@ Static mock-exam site served from `public/`, deployed to GitHub Pages
   `index.html`, its own `images/` and its own question bank. Nothing is shared, so adding Toán,
   Lớp 7 or HK II cannot break what is already there. Currently: `public/lop6/tinhoc/hk1/`,
   `public/lop6/lichsudialy/hk1/`, `public/lop6/giaoduccongdan/hk1/`, `public/lop6/vatly/hk1/`,
-  `public/lop6/sinhhoc/hk1/` and `public/lop6/hoahoc/hk1/`.
+  `public/lop6/sinhhoc/hk1/`, `public/lop6/hoahoc/hk1/` and
+  `public/lop6/khoahoctunhien/hk1/`.
   A new subject is a copy of an existing page with five things
   changed: the `<title>`, the `<h1>`, `KEY`, the CSV filename and the `BANK` object — see
   "The bank format" in `README.md`.
@@ -35,6 +36,22 @@ Static mock-exam site served from `public/`, deployed to GitHub Pages
   `exportCSV()` — dead while the bank has none, but it keeps the pages a readable copy of Tin học.
   Apart from that the three differ only in the usual five places. All keep the *Vận dụng*
   checkbox: Vật lí has 7 VD, Sinh học 3, Hoá học 3.
+- **Khoa học tự nhiên is not a subject with a đề cương of its own** — it is the Vật lí, Sinh học
+  and Hoá học banks concatenated (32 + 40 + 50 = 122 câu), every row copied word for word, and
+  the page is a copy of **Hoá học**. So **a fix to one of those three banks does not reach it**:
+  rerun `python -I -X utf8 tools/build_khtn.py` from the repo root, which rebuilds both the
+  merged `.xlsx` and the page and refuses to build if a subject's `.xlsx` and its own page's
+  `BANK` disagree. Never hand-edit `public/lop6/khoahoctunhien/hk1/`. Two fields are added,
+  `Mon` and `Ma_mon` (`VL`/`SH`/`HH`), and `ID` gains the subject code (`MC_VL_Bai01_NB_001`)
+  because **Vật lí and Hoá học both number their lessons Bài 1–7** for unrelated topics —
+  without it the IDs collide and the lesson filter is ambiguous. `So_thu_tu_goc` stays the
+  number in that subject's own đề cương, so it is unique only per subject. Beyond the usual
+  five places the page changes five things: lesson checkboxes grouped per subject with a
+  heading toggle and `VL:1`-style values, `pickByMon()` splitting the requested count in
+  proportion to each subject's pool, an ordered paper when *Trộn câu hỏi* is off, one result
+  tile per subject, and the subject shown on each question, in the review filter and in the CSV.
+  Vật lí's one figure is copied into its `images/` and renamed to the new ID. README.md spells
+  all of this out under "Combined paper".
 - The pages are **no longer identical**. Lịch sử và Địa lí renders `Giai_thich` for each
   đúng/sai sub-statement in the review, caps `tfCount` at 4 because its bank is small, and drops
   the *Vận dụng* checkbox because its bank has no VD question — a filter that can only fail.

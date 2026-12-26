@@ -9,16 +9,19 @@ Chọn lớp, chọn môn rồi chọn học kỳ. Hiện có:
   - Lớp 6 - Vật lí (KHTN) - Học kỳ I: https://macedonia21.github.io/thithu/lop6/vatly/hk1/
   - Lớp 6 - Sinh học (KHTN) - Học kỳ I: https://macedonia21.github.io/thithu/lop6/sinhhoc/hk1/
   - Lớp 6 - Hoá học (KHTN) - Học kỳ I: https://macedonia21.github.io/thithu/lop6/hoahoc/hk1/
+  - Lớp 6 - Khoa học tự nhiên (đề tổng hợp cả ba môn trên) - Học kỳ I:
+    https://macedonia21.github.io/thithu/lop6/khoahoctunhien/hk1/
 
 CÁCH 2 - MỞ OFFLINE TỪ MÁY
 1. Giải nén toàn bộ thư mục, giữ nguyên cấu trúc bên trong.
 2. Mở file public/index.html bằng Microsoft Edge hoặc Google Chrome, rồi bấm vào đề muốn thi.
    (Hoặc mở thẳng public/lop6/tinhoc/hk1/index.html, public/lop6/lichsudialy/hk1/index.html,
    public/lop6/giaoduccongdan/hk1/index.html, public/lop6/vatly/hk1/index.html,
-   public/lop6/sinhhoc/hk1/index.html, public/lop6/hoahoc/hk1/index.html.)
+   public/lop6/sinhhoc/hk1/index.html, public/lop6/hoahoc/hk1/index.html,
+   public/lop6/khoahoctunhien/hk1/index.html.)
 3. Trang đã đóng gói sẵn dữ liệu từ Excel nên chạy được khi không có mạng.
-4. Không đổi tên hoặc di chuyển thư mục public/lop6/tinhoc/hk1/images và
-   public/lop6/vatly/hk1/images.
+4. Không đổi tên hoặc di chuyển thư mục public/lop6/tinhoc/hk1/images,
+   public/lop6/vatly/hk1/images và public/lop6/khoahoctunhien/hk1/images.
 
 CÁCH 3 - CHẠY NHƯ MỘT TRANG WEB TRONG NHÀ
 1. Cài Node.js, mở thư mục này rồi gõ: npm start
@@ -31,3 +34,5 @@ GHI CHÚ
 - File gốc của mỗi đề nằm ngay trong thư mục của đề đó, ví dụ:
   public/lop6/tinhoc/hk1/Ngan_hang_cau_hoi_Tin_hoc_6.xlsx. Sửa file Excel KHÔNG làm thay đổi
   trang web; phải cập nhật lại dữ liệu trong public/lop6/tinhoc/hk1/index.html.
+- Đề Khoa học tự nhiên là ba ngân hàng Vật lí, Sinh học và Hoá học gộp lại, không có câu nào
+  viết thêm. Sửa một trong ba môn đó thì phải dựng lại đề gộp, nếu không hai bên sẽ lệch nhau.
